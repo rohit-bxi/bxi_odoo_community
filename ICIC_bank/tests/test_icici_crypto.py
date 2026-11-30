@@ -218,6 +218,22 @@ class TestICICIApiCall(ICICICommon):
         self.assertIn("TESTAGGR", error)
 
     @patch('odoo.addons.ICIC_bank.model.custom_payslip.requests.post')
+    def test_call_icici_api_empty_403_names_the_endpoint(self, mock_post):
+        response = MagicMock(status_code=403)
+        response.text = ""
+        response.headers = {}
+        mock_post.return_value = response
+
+        with self.assertRaises(ValidationError) as capture:
+            self.env['hr.payslip'].call_icici_api(
+                "https://example.invalid/api/old_sv", {"UNIQUEID": "1"},
+            )
+        error = str(capture.exception)
+        self.assertIn("HTTP 403", error)
+        self.assertIn("https://example.invalid/api/old_sv", error)
+        response.json.assert_not_called()
+
+    @patch('odoo.addons.ICIC_bank.model.custom_payslip.requests.post')
     def test_call_icici_api_non_json_error_shows_first_line_only(
         self, mock_post,
     ):

@@ -81,7 +81,7 @@ class TestActionReleaseSalary(ICICICommon):
         self.assertEqual(
             called_url,
             "https://apibankingonesandbox.icici.bank.in"
-            "/api/Corporate/CIB_SV/v1/Create",
+            "/api/Corporate/CIB/v1/Create",
         )
         self.assertEqual(payload["AGGRID"], "CIBBULK001")
         self.assertEqual(payload["URN"], "CIBTESTING")

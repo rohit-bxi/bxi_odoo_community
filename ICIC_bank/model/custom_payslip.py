@@ -20,9 +20,11 @@ _logger = logging.getLogger(__name__)
 
 ICICI_PRODUCTION_URL = "https://apibankingone.icici.bank.in"
 
-# ICICI sandbox and production gateways use different RSA keys, endpoint
-# paths and test credentials. Encrypting a sandbox request with the
-# production key makes ICICI reject it with "Decryption failed".
+# ICICI sandbox and production gateways use different RSA keys and test
+# credentials. Encrypting a sandbox request with the production key makes
+# ICICI reject it with "Decryption failed".
+# Since November 2026 the sandbox serves the same paths as production; the
+# old "_SV"/"_sv" sandbox paths answer every request with an empty HTTP 403.
 ICICI_ENVIRONMENTS = {
     "production": {
         "public_key": "icici_public.pem",
@@ -36,9 +38,9 @@ ICICI_ENVIRONMENTS = {
     },
     "sandbox": {
         "public_key": "icici_public_sandbox.pem",
-        "create_path": "/api/Corporate/CIB_SV/v1/Create",
-        "bulk_payment_path": "/api/v1/cibbulkpayment_sv/bulkPayment",
-        "reverse_path": "/api/v1/ReverseMis_sv",
+        "create_path": "/api/Corporate/CIB/v1/Create",
+        "bulk_payment_path": "/api/v1/cibbulkpayment/bulkPayment",
+        "reverse_path": "/api/v1/ReverseMis",
         "defaults": {
             "aggr_id": "CIBBULK001",
             "aggr_name": "BULKTESTING",
@@ -519,6 +521,24 @@ class HrPayslip(models.Model):
                                 payload.get("CORP_ID")
                                 or payload.get("CORPID") or "",
                             )
+                        )
+
+                    # ICICI's gateway answers an endpoint it does not serve
+                    # (e.g. a retired path) with an empty 403, before it
+                    # even checks the API key.
+                    if response.status_code == 403 and not (
+                        response.text or ""
+                    ).strip():
+                        raise ValidationError(
+                            _(
+                                "ICICI refused the request (HTTP 403, empty "
+                                "response) for %s.\n\nThe ICICI gateway does "
+                                "not serve this endpoint. Check the ICICI "
+                                "Base URL in Settings > ICICI Bank, or ask "
+                                "ICICI API support whether the endpoint "
+                                "path has changed."
+                            )
+                            % url
                         )
 
                     try:
