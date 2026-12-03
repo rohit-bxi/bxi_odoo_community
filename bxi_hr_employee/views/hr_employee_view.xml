@@ -159,6 +159,8 @@
 
                     <group string="CLEARANCE STATUS">
                         <field name="fnf_status"/>
+                        <field name="employee_clearance" string="Employee Clearance"/>
+                        <field name="employee_clearance_description" string="Employee Clearance Remarks"/>
                     </group>                  
 
                         <group string="HR Clearance" invisible="fnf_status != 'pending_clearance'" col="2">
