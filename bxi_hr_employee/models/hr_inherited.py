@@ -966,6 +966,8 @@ class HrEmployee(models.Model):
         compute="_compute_clearance_status",
     )
     expected_clearance = fields.Date(string ="Expected F&F Completion Date")
+    employee_clearance = fields.Boolean(string="Employee Clearance", default=False)
+    employee_clearance_description = fields.Text(string="Employee Clearance Remarks")
 
     @api.depends(
         "hr_clearance",

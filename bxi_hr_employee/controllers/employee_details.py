@@ -721,6 +721,8 @@ class EmployeeAPIController(http.Controller):
                 "is_fnf_done" : employee.is_fnf_done or False,
                 "is_pf_done":employee.is_pf_done or False,
                 "re_hire" : employee.re_hire or False,
+                "employee_clearance": employee.employee_clearance or False,
+                "employee_clearance_description": employee.employee_clearance_description or False,
                 "rehire_not_description": (
                     employee.rehire_not_description
                     if employee.rehire_not_description
