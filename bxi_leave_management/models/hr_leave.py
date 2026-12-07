@@ -1383,6 +1383,26 @@ class HrEmployeeLeave(models.Model):
         digits=(16, 2),
         readonly=True,
     )
+    original_leave_category = fields.Char(
+        string="Original Leave Type",
+        compute="_compute_original_leave_category",
+        store=True,
+    )
+    @api.depends(
+        "is_sick_leave_origin",
+        "is_hd_leave_origin",
+        "holiday_status_id"
+    )
+    def _compute_original_leave_category(self):
+        for leave in self:
+            if leave.is_sick_leave_origin:
+                leave.original_leave_category = "Sick Leave"
+            elif leave.is_hd_leave_origin:
+                leave.original_leave_category = "Half-Day Leave"
+            else:
+                leave.original_leave_category = (
+                    leave.holiday_status_id.name or ""
+                )
 
     def _get_hd_attendance_hours(self):
         """Return completed attendance hours for the requested leave date."""

@@ -58,7 +58,7 @@
 
                         <tr>
                             <th style="text-align: left;">
-                                Leave Type
+                                Leave Type(deducted from)
                             </th>
                             <td>
                                 <t t-esc="object.holiday_status_id.name"/>
@@ -90,6 +90,14 @@
                             <td>
                                 <t t-esc="object.number_of_days"/>
                                 Day(s)
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="text-align: left;">
+                                Requested Leave Type
+                            </th>
+                            <td>
+                                <t t-out="object.original_leave_category"/>
                             </td>
                         </tr>
 
@@ -167,19 +175,6 @@
 
 
                             </table>
-
-                            <p style="margin-top: 12px;
-                                      margin-bottom: 0;">
-
-                                <strong>
-                                    Important:
-                                </strong>
-
-                                The compensation must be completed
-                                during the <strong>same week</strong>
-                                as the leave.
-
-                            </p>
 
                         </div>
 
