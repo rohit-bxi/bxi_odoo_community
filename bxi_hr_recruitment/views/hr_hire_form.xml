@@ -23,11 +23,20 @@
              <xpath expr="//field[@name='categ_ids']" position="after">
                 <field name='job_approach' placeholder="If Job is not created"/>
                 <field name="country"/>
+                <field name="notice_period"/>
             </xpath>
             <xpath expr="//field[@name='email_from']" position="after">
                  <field name="cover_letter"/>
                 <field name="resume_file" filename="resume_filename"/>
                 <field name="job_title"/>
+                <field name="home_location"/>
+                <field name="preferred_location"/>
+            </xpath>
+            <xpath expr="//field[@name='salary_expected']" position="after">
+                <label for="current_ctc"/>
+                    <div class="o_row">
+                        <field name="current_ctc"/>
+                    </div>
             </xpath>
 
             <xpath expr="//notebook" position="inside">

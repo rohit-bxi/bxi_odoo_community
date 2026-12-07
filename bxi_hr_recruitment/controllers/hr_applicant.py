@@ -54,6 +54,11 @@ class ApplicantCreation(http.Controller):
             linkedin_profile = kwargs.get('linkedin_profile')
             job_approach = kwargs.get('job_approach')
             country = kwargs.get('country')
+            salary_expected = kwargs.get('salary_expected')
+            current_ctc = kwargs.get('current_ctc')
+            notice_period = kwargs.get('notice_period')
+            home_location = kwargs.get('home_location')
+            preferred_location = kwargs.get('preferred_location')
 
             resume_file = kwargs.get('resume_file')
 
@@ -82,6 +87,11 @@ class ApplicantCreation(http.Controller):
                 'email_from': email,
                 'partner_phone': phone,
                 'cover_letter': cover_letter,
+                'salary_expected': float(salary_expected) if salary_expected else 0.0,
+                'current_ctc': float(current_ctc) if current_ctc else 0.0,
+                'notice_period': notice_period,
+                'home_location': home_location,
+                'preferred_location': preferred_location
             }
 
             # Set Job only if provided
