@@ -56,6 +56,10 @@ class HrHire(models.Model):
     job_approach = fields.Char("Job Approach")
     country = fields.Char("Country")
     sign_request_id = fields.Many2one('sign.oca.request', string="Sign Request")
+    current_ctc = fields.Float("Current CTC")
+    notice_period = fields.Char("Notice Period")
+    home_location = fields.Char("Home Location")
+    preferred_location = fields.Char("Preferred Location")
 
     reporting_manager_id = fields.Many2one('hr.employee', string="Reporting Manager")
     hr_user_id = fields.Many2one('hr.employee', string="HR Responsible")
