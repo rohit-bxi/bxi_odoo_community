@@ -66,6 +66,9 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='holiday_status_id']" position="after">
                 <field name="is_hd_leave_type" invisible="1"/>
+                <field name="original_leave_category"
+                    readonly="1"
+                    string="Requested Leave Type"/>
                 <field name="is_hd_leave_origin" invisible="1"/>
                 <field name="hd_attendance_hours" invisible="1"/>
 
