@@ -11,6 +11,19 @@
            </xpath>
         </field>
     </record>
+    <record id="view_hr_applicant_list" model="ir.ui.view">
+        <field name="name">hr.recruitment.applicant.tree</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                 <field name="current_ctc"/>
+                 <field name="notice_period"/>
+                 <field name="home_location"/>
+                 <field name="preferred_location"/>
+           </xpath>
+        </field>
+    </record>
 
     <record id="view_hr_applicant_form_inherit_proposal" model="ir.ui.view">
         <field name="name">hr.applicant.form.proposal.clean</field>
@@ -23,7 +36,6 @@
              <xpath expr="//field[@name='categ_ids']" position="after">
                 <field name='job_approach' placeholder="If Job is not created"/>
                 <field name="country"/>
-                <field name="notice_period"/>
             </xpath>
             <xpath expr="//field[@name='email_from']" position="after">
                  <field name="cover_letter"/>
@@ -33,10 +45,14 @@
                 <field name="preferred_location"/>
             </xpath>
             <xpath expr="//field[@name='salary_expected']" position="after">
-                <label for="current_ctc"/>
-                    <div class="o_row">
-                        <field name="current_ctc"/>
-                    </div>
+                <label for="current_ctc" class="fw-bold"/>
+                <div class="o_row">
+                    <field name="current_ctc" class="fw-bold"/>
+                </div>
+                <label for="notice_period" class="fw-bold"/>
+                <div class="o_row">
+                    <field name="notice_period" class="fw-bold"/>
+                </div>
             </xpath>
 
             <xpath expr="//notebook" position="inside">
