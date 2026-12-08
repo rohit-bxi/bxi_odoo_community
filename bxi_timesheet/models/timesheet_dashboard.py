@@ -296,7 +296,8 @@ class BxiTimesheetDashboard(models.AbstractModel):
 
         # 4. Fetch attendances and desktime logs for target employee
         import pytz
-        timezone_str = self.env.user.tz or 'Asia/Kolkata'
+        timezone_str = 'Asia/Kolkata'
+        user_tz = pytz.timezone(timezone_str)
         try:
             user_tz = pytz.timezone(timezone_str)
         except Exception:
@@ -433,16 +434,20 @@ class BxiTimesheetDashboard(models.AbstractModel):
 
             check_in_time = ''
             check_out_time = ''
+            check_in_location = '-'
+            check_out_location = '-'
 
             if day_attendances:
                 earliest_att = min(day_attendances, key=lambda a: a.check_in)
                 if earliest_att.check_in:
                     check_in_time = self._format_time_12h(earliest_att.check_in, user_tz)
+                check_in_location = self._get_attendance_location(earliest_att, 'in')
 
                 atts_with_checkout = [a for a in day_attendances if a.check_out]
                 if atts_with_checkout:
                     latest_att = max(atts_with_checkout, key=lambda a: a.check_out)
                     check_out_time = self._format_time_12h(latest_att.check_out, user_tz)
+                check_out_location = self._get_attendance_location(latest_att, 'out')
 
             # DeskTime Productive Hours
             dt_log = dt_logs.filtered(lambda l: l.date == d)
@@ -489,9 +494,13 @@ class BxiTimesheetDashboard(models.AbstractModel):
                 'date_str': d.strftime('%Y-%m-%d'),
                 'day_name': d.strftime('%A'),
                 'day_date': f"{d.month}/{d.day}/{d.year}",
-                'is_today': d == date.today(),
+                'is_today': d == fields.Date.context_today(
+                    self.with_context(tz='Asia/Kolkata')
+                ),
                 'check_in': check_in_time or '-',
                 'check_out': check_out_time or '-',
+                'check_in_location': check_in_location,
+                'check_out_location': check_out_location,
                 'prod_hours': prod_hours_str,
                 'shift_hours': shift_hours_str,
                 'prod_hours_raw': prod_h,
@@ -652,11 +661,13 @@ class BxiTimesheetDashboard(models.AbstractModel):
                         earliest_att = min(day_attendances, key=lambda a: a.check_in)
                         if earliest_att.check_in:
                             check_in_time = self._format_time_12h(earliest_att.check_in, user_tz)
+                        check_in_location = self._get_attendance_location(earliest_att, 'in')
 
                         atts_with_checkout = [a for a in day_attendances if a.check_out]
                         if atts_with_checkout:
                             latest_att = max(atts_with_checkout, key=lambda a: a.check_out)
                             check_out_time = self._format_time_12h(latest_att.check_out, user_tz)
+                        check_out_location = self._get_attendance_location(latest_att, 'out')
 
                     day_dt_log = member_dt_logs.filtered(lambda l: l.date == d_val)[:1]
                     member_prod = day_dt_log.productive_hours
@@ -673,6 +684,8 @@ class BxiTimesheetDashboard(models.AbstractModel):
                         'date_str': d_dict['date_str'],
                         'check_in': check_in_time or '-',
                         'check_out': check_out_time or '-',
+                        'check_in_location': check_in_location,
+                        'check_out_location': check_out_location,
                         'hours': day_hours_str[idx],
                         'prod_hours': self._float_to_time(member_prod),
                         'prod_hours_raw': member_prod,
@@ -819,8 +832,9 @@ class BxiTimesheetDashboard(models.AbstractModel):
         return False
 
     def _get_current_week_start(self):
-        """Find the preceding Sunday."""
-        today = date.today()
+        today = fields.Date.context_today(
+            self.with_context(tz='Asia/Kolkata')
+        )
         offset = (today.weekday() + 1) % 7
         return today - timedelta(days=offset)
 
@@ -1181,6 +1195,24 @@ class BxiTimesheetDashboard(models.AbstractModel):
                 ).create(vals)
 
         return True
+
+    def _get_attendance_location(self, attendance, prefix):
+        """Get attendance location, falling back to GPS coordinates."""
+        if not attendance:
+            return '-'
+
+        location = getattr(attendance, f'{prefix}_location', False)
+
+        if location:
+            return location
+
+        latitude = getattr(attendance, f'{prefix}_latitude', False)
+        longitude = getattr(attendance, f'{prefix}_longitude', False)
+
+        if latitude and longitude:
+            return f"{latitude:.6f}, {longitude:.6f}"
+
+        return 'Location not captured'
 
     @api.model
     def submit_weekly_timesheet(self, employee_id, start_date_str):
