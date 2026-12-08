@@ -166,6 +166,13 @@
             <xpath expr="//field[@name='project_id']" position="before">
                 <field name="timesheet_category_id" string="Category (L1)" optional="show"/>
                 <field name="timesheet_activity_id" string="Sub Category (L2)" optional="show"/>
+                <field name="check_in_location"
+                    string="Check-in Location"
+                    optional="show"/>
+
+                <field name="check_out_location"
+                    string="Check-out Location"
+                    optional="show"/>
             </xpath>
             <xpath expr="//field[@name='project_id']" position="attributes">
                 <attribute name="required">0</attribute>
@@ -186,6 +193,13 @@
             <xpath expr="//field[@name='project_id']" position="before">
                 <field name="timesheet_category_id" string="Category (L1)"/>
                 <field name="timesheet_activity_id" string="Sub Category (L2)"/>
+                <field name="check_in_location"
+                    string="Check-in Location"
+                    optional="show"/>
+
+                <field name="check_out_location"
+                    string="Check-out Location"
+                    optional="show"/>
             </xpath>
             <xpath expr="//field[@name='project_id']" position="attributes">
                 <attribute name="required">0</attribute>
