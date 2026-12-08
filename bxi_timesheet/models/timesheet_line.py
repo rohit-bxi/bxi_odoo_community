@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
+import pytz
+
 from odoo.exceptions import UserError, ValidationError
 
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 
 # Threshold for role band applicability (inclusive lower bound)
 ROLE_BAND_THRESHOLD = 8
@@ -51,6 +53,61 @@ class AccountAnalyticLine(models.Model):
         search="_search_is_timesheet",
         store=True,
     )
+    check_in_location = fields.Char(
+        string="Check-in Location",
+        compute="_compute_attendance_locations",
+    )
+    check_out_location = fields.Char(
+        string="Check-out Location",
+        compute="_compute_attendance_locations",
+    )
+    @api.depends('employee_id', 'date')
+    def _compute_attendance_locations(self):
+        Attendance = self.env['hr.attendance'].sudo()
+        tz = pytz.timezone('Asia/Kolkata')
+
+        for line in self:
+            line.check_in_location = False
+            line.check_out_location = False
+
+            if not line.employee_id or not line.date:
+                continue
+
+            start_local = tz.localize(
+                datetime.combine(line.date, time.min)
+            )
+            end_local = start_local + timedelta(days=1)
+
+            start_utc = start_local.astimezone(
+                pytz.UTC
+            ).replace(tzinfo=None)
+
+            end_utc = end_local.astimezone(
+                pytz.UTC
+            ).replace(tzinfo=None)
+
+            attendances = Attendance.search([
+                ('employee_id', '=', line.employee_id.id),
+                ('check_in', '>=', start_utc),
+                ('check_in', '<', end_utc),
+            ], order='check_in asc')
+
+            if attendances:
+                # First attendance of the day
+                line.check_in_location = (
+                    attendances[0].in_location or ''
+                )
+
+                # Latest attendance having checkout
+                checked_out = attendances.filtered(
+                    lambda att: att.check_out
+                )
+
+                if checked_out:
+                    latest = checked_out[-1]
+                    line.check_out_location = (
+                        latest.out_location or ''
+                    )
 
     @api.depends('project_id', 'timesheet_category_id', 'timesheet_activity_id', 'employee_id')
     def _compute_is_timesheet(self):

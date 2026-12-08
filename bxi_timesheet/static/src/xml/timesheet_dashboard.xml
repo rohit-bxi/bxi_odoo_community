@@ -127,9 +127,9 @@
                         <thead>
                             <!-- Row 1: Day Titles (colspan 2) -->
                             <tr class="table-light text-center border-bottom text-muted small">
-                                <th rowspan="3" class="row-category-header text-start py-3 ps-3 align-middle border-end" style="min-width: 150px;">CATEGORY (L1)</th>
-                                <th rowspan="3" class="row-activity-header text-start py-3 ps-3 align-middle border-end" style="min-width: 170px;">ACTIVITY (L2)</th>
-                                <th rowspan="3" class="row-description-header text-start py-3 ps-3 align-middle border-end" style="min-width: 180px;">DESCRIPTION (L3)</th>
+                                <th rowspan="5" class="row-category-header text-start py-3 ps-3 align-middle border-end" style="min-width: 150px;">CATEGORY (L1)</th>
+                                <th rowspan="5" class="row-activity-header text-start py-3 ps-3 align-middle border-end" style="min-width: 170px;">ACTIVITY (L2)</th>
+                                <th rowspan="5" class="row-description-header text-start py-3 ps-3 align-middle border-end" style="min-width: 180px;">DESCRIPTION (L3)</th>
                                 <t t-foreach="state.dates" t-as="d" t-key="d.date_str">
                                     <th colspan="2" t-attf-class="day-header py-2 border-end #{
                                         (d.day_name === 'Saturday' || d.day_name === 'Sunday' || d.shift_hours_raw === 0.0) ? 'state-weekly-off' : 
@@ -139,7 +139,7 @@
                                         <div class="day-date text-muted font-11"><t t-esc="d.day_date"/></div>
                                     </th>
                                 </t>
-                                <th rowspan="3" class="row-total-header py-3 fw-bold text-dark text-center align-middle">Total</th>
+                                <th rowspan="5" class="row-total-header py-3 fw-bold text-dark text-center align-middle">Total</th>
                             </tr>
                             
                             <!-- Row 2: Sub-headers (Check-In / Check-out) -->
@@ -171,6 +171,27 @@
                                     }">
                                         <t t-esc="d.check_out"/>
                                     </th>
+                                </t>
+                            </tr>
+                            <!-- Row 4: Check-in / Check-out Locations -->
+                            <tr class="table-light text-center border-bottom text-muted small attendance-location-row">
+                                <t t-foreach="state.dates" t-as="d"
+                                t-key="'location_' + d.date_str">
+
+                                    <th class="py-1 font-11 border-start"
+                                        style="min-width: 100px;"
+                                        t-att-title="d.check_in_location">
+                                        <small class="text-muted">In:</small>
+                                        <span t-esc="d.check_in_location || '-'"/>
+                                    </th>
+
+                                    <th class="py-1 font-11 border-end"
+                                        style="min-width: 100px;"
+                                        t-att-title="d.check_out_location">
+                                        <small class="text-muted">Out:</small>
+                                        <span t-esc="d.check_out_location || '-'"/>
+                                    </th>
+
                                 </t>
                             </tr>
                         </thead>
@@ -318,7 +339,7 @@
                             <!-- 3. Shift / Scheduled Hours -->
                             <tr class="table-shift-hours-row border-top">
                                 <td colspan="3" class="ps-3 py-2 text-start fw-bold text-primary border-end font-12 bg-light">
-                                    Shift Hours
+                                    Shift Time
                                 </td>
                                 <t t-foreach="state.dates" t-as="d" t-key="'shift_' + d.date_str">
                                     <td colspan="2" t-attf-class="text-center py-2 font-11 fw-bold text-primary border-end #{
@@ -422,6 +443,23 @@
                                         <td rowspan="2" t-attf-class="text-center py-3 fw-bold align-middle border-start #{row.total_hours_raw > 0 ? 'text-success bg-light' : 'text-danger bg-light'}">
                                             <t t-esc="row.total_hours"/>
                                         </td>
+                                    </tr>
+                                    <!-- Employee Check-In / Check-Out Location Row -->
+                                    <tr class="team-row-attendance-location">
+                                        <t t-foreach="row.day_data" t-as="day"
+                                        t-key="'loc_' + day.date_str">
+
+                                            <td class="text-center py-1 font-11 border-start">
+                                                <small>In:</small>
+                                                <span t-esc="day.check_in_location || '-'"/>
+                                            </td>
+
+                                            <td class="text-center py-1 font-11 border-end">
+                                                <small>Out:</small>
+                                                <span t-esc="day.check_out_location || '-'"/>
+                                            </td>
+
+                                        </t>
                                     </tr>
 
                                     <!-- Employee Logged Hours Row -->
