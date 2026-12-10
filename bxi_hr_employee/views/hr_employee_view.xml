@@ -161,6 +161,7 @@
                         <field name="fnf_status"/>
                         <field name="employee_clearance" string="Employee Clearance"/>
                         <field name="employee_clearance_description" string="Employee Clearance Remarks"/>
+                        <field name="employee_fnf_attachment_ids" widget="many2many_binary" string="Employee Pending FnF Attachments"/>
                     </group>                  
 
                         <group string="HR Clearance" invisible="fnf_status != 'pending_clearance'" col="2">

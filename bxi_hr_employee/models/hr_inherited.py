@@ -99,6 +99,14 @@ class HrEmployee(models.Model):
         "hr.departure.reason",
         string="Departure Reason",
     )
+    employee_fnf_attachment_ids = fields.Many2many(
+        'ir.attachment',
+        'hr_employee_attachment_rel',
+        'employee_id',
+        'attachment_id',
+        string='Employee Pending F&FAttachments',
+        help='Upload multiple employee documents.'
+    )
     departure_description = fields.Selection(
         selection=[
             ('better_opportunity', 'Better Opportunity'),

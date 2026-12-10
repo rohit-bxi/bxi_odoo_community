@@ -1,4 +1,7 @@
 import base64
+import binascii
+import re
+import binascii
 from datetime import timedelta
 import email
 import secrets
@@ -1136,6 +1139,106 @@ class EmployeeAPIController(http.Controller):
             },
             status=200,
         )
+    
+    @http.route(
+        '/api/employee/attachments',
+        type='jsonrpc',
+        auth='public',
+        methods=['POST'],
+        csrf=False
+    )
+    def upload_employee_attachments(self, **kwargs):
+
+        employee_id = kwargs.get('employee_id')
+        attachments = kwargs.get('attachments', [])
+
+        if not employee_id:
+            return {
+                'status': False,
+                'message': 'Employee ID is required.'
+            }
+
+        employee = request.env['hr.employee'].sudo().browse(
+            int(employee_id)
+        )
+
+        if not employee.exists():
+            return {
+                'status': False,
+                'message': 'Employee not found.'
+            }
+
+        if not attachments:
+            return {
+                'status': False,
+                'message': 'Please provide attachments.'
+            }
+
+        attachment_ids = []
+
+        for file in attachments:
+
+            filename = file.get('filename')
+            content = file.get('content')
+
+            if not filename or not content:
+                return {
+                    'status': False,
+                    'message': 'Filename and content are required.'
+                }
+
+            try:
+                # Remove data URL prefix if provided
+                if content.startswith('data:'):
+                    content = content.split(',', 1)[-1]
+
+                # Remove whitespace and line breaks
+                content = re.sub(r'\s+', '', content)
+
+                # Support URL-safe Base64
+                content = content.replace('-', '+').replace('_', '/')
+
+                # Automatically add missing Base64 padding
+                content += '=' * (-len(content) % 4)
+
+                # Validate and decode
+                decoded_content = base64.b64decode(
+                    content,
+                    validate=True
+                )
+
+                # Store attachment
+                attachment = request.env['ir.attachment'].sudo().create({
+                    'name': filename,
+                    'type': 'binary',
+                    'datas': base64.b64encode(decoded_content),
+                    'mimetype': file.get('mimetype') or 'application/octet-stream',
+                    'res_model': 'hr.employee',
+                    'res_id': employee.id,
+                })
+
+                attachment_ids.append(attachment.id)
+
+            except (binascii.Error, ValueError, TypeError):
+                return {
+                    'status': False,
+                    'message': 'Invalid file content for %s.' % filename
+                }
+
+        employee.write({
+            'employee_fnf_attachment_ids': [
+                (4, attachment_id)
+                for attachment_id in attachment_ids
+            ]
+        })
+
+        return {
+            'status': True,
+            'message': 'Attachments uploaded successfully.',
+            'employee_id': employee.id,
+            'attachment_ids': attachment_ids
+        }
+
 
 LETTER_REPORT_XMLIDS = {
     "bonus_letter":"bxi_hr_performance_bonus.action_report_employee_bonus_letter",
