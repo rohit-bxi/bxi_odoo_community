@@ -792,6 +792,14 @@ class EmployeeAPIController(http.Controller):
                 "finance_clearance_status": (
                     employee.finance_clearance_status or False
                 ),
+                "employee_fnf_attachments": [
+                    {
+                        "attachment_id": attachment.id,
+                        "filename": attachment.name,
+                        "mimetype": attachment.mimetype,
+                    }
+                    for attachment in employee.employee_fnf_attachment_ids
+                ],
             })
         return {
             "status": True,
