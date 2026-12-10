@@ -797,6 +797,7 @@ class EmployeeAPIController(http.Controller):
                         "attachment_id": attachment.id,
                         "filename": attachment.name,
                         "mimetype": attachment.mimetype,
+                        "url": f"/web/content/{attachment.id}?download=true",
                     }
                     for attachment in employee.employee_fnf_attachment_ids
                 ],
