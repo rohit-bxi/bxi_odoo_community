@@ -797,7 +797,10 @@ class EmployeeAPIController(http.Controller):
                         "attachment_id": attachment.id,
                         "filename": attachment.name,
                         "mimetype": attachment.mimetype,
-                        "url": f"/web/content/{attachment.id}?download=true",
+                        "url": (
+                            f"{request.httprequest.host_url.rstrip('/')}"
+                            f"/api/employee/attachment/{attachment.id}"
+                        ),
                     }
                     for attachment in employee.employee_fnf_attachment_ids
                 ],
@@ -807,6 +810,38 @@ class EmployeeAPIController(http.Controller):
             "count": len(employee_data),
             "employees": employee_data,
         }
+
+    @http.route(
+        '/api/employee/attachment/<int:attachment_id>',
+        type='http',
+        auth='public',
+        methods=['GET'],
+        csrf=False
+    )
+    def view_employee_attachment(self, attachment_id, **kwargs):
+
+        attachment = request.env['ir.attachment'].sudo().browse(
+            attachment_id
+        )
+
+        if not attachment.exists() or not attachment.datas:
+            return request.not_found()
+
+        file_content = base64.b64decode(attachment.datas)
+
+        return request.make_response(
+            file_content,
+            headers=[
+                (
+                    'Content-Type',
+                    attachment.mimetype or 'application/octet-stream'
+                ),
+                (
+                    'Content-Disposition',
+                    f'inline; filename="{attachment.name}"'
+                ),
+            ]
+        )
 
     @http.route(
         "/api/employee/verify_aadhar",
