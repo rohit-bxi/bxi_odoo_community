@@ -243,6 +243,153 @@
            ref="bxi_hr_recruitment.email_template_recruitment_refused"/>
     <field name="sequence">11</field>
 </record>
+<record id="email_template_do_not_fit_job_requirement" model="mail.template">
+    <field name="name">Do Not Fit Job Requirement</field>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+    <field name="subject">Do Not Fit Job Requirement - BXI</field>
+    <field name="email_from">careers@bxitech.com</field>
+    <field name="email_to">${object.email_from}</field>
+    <field name="auto_delete">False</field>
+    <field name="body_html"><![CDATA[
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+            <p>Dear <b><t t-esc="object.partner_name or 'Candidate'"/></b>,</p>
+
+            <p>
+                Thank you for taking the time to interest with
+                <strong>BXI</strong> and taking the time to explore this opportunity with us.
+            </p>
+            <p>
+                After careful consideration, we regret to inform you that your 
+                profile does not align with the current requirements of this position.
+            </p>
+
+            <p>
+                We appreciate your interest in being part of BXI and wish you the very 
+                best in your future endeavours.
+            </p>
+            <p>
+                Best regards,<br/>
+                <strong>BXI Recruitment Team</strong>
+            </p>
+        </div>
+    ]]></field>
+</record>
+<record id="refuse_reason_do_not_fit_job_requirement"
+        model="hr.applicant.refuse.reason">
+    <field name="name">Do Not Fit Job Requirement</field>
+    <field name="template_id"
+           ref="bxi_hr_recruitment.email_template_do_not_fit_job_requirement"/>
+    <field name="sequence">11</field>
+</record>
+
+<record id="email_template_recruitment_decision_compensation_alignment" model="mail.template">
+    <field name="name">Recruitment Decision – Compensation Alignment</field>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+    <field name="subject">Recruitment Decision – Compensation Alignment</field>
+    <field name="email_from">careers@bxitech.com</field>
+    <field name="email_to">${object.email_from}</field>
+    <field name="auto_delete">False</field>
+    <field name="body_html"><![CDATA[
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+            <p>Dear <b><t t-esc="object.partner_name or 'Candidate'"/></b>,</p>
+
+            <p>
+                Thank you for taking the time to interest with
+                <strong>BXI</strong> and taking the time to explore this opportunity with us.
+            </p>
+            <p>
+                After careful consideration, we regret that we are unable to proceed further with your application, as your current compensation expectations are not aligned with the budget allocated for this position.
+            </p>
+
+            <p>
+                We sincerely appreciate your interest in BXI and wish you continued success in your professional journey.
+            </p>
+            <p>
+                Best regards,<br/>
+                <strong>BXI Recruitment Team</strong>
+            </p>
+        </div>
+    ]]></field>
+</record>
+<record id="refuse_reason_recruitment_decision_compensation_alignment"
+        model="hr.applicant.refuse.reason">
+    <field name="name">Recruitment Decision – Compensation Alignment</field>
+    <field name="template_id"
+           ref="bxi_hr_recruitment.email_template_recruitment_decision_compensation_alignment"/>
+    <field name="sequence">11</field>
+</record>
+
+<record id="email_template_job_already_fulfilled" model="mail.template">
+    <field name="name">Job Already Fulfilled</field>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+    <field name="subject">Job Already Fulfilled - BXI</field>
+    <field name="email_from">careers@bxitech.com</field>
+    <field name="email_to">${object.email_from}</field>
+    <field name="auto_delete">False</field>
+    <field name="body_html"><![CDATA[
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+            <p>Dear <b><t t-esc="object.partner_name or 'Candidate'"/></b>,</p>
+
+            <p>
+                Thank you for taking the time to interest with
+                <strong>BXI</strong> and taking the time to explore this opportunity with us.
+            </p>
+            <p>
+                We regret to inform you that the position has been filled, and we are therefore unable to take your application forward at this time.
+            </p>
+
+            <p>
+                We truly appreciate your time and interest in BXI. Wishing you all the best in your future career endeavours.
+            </p>
+            <p>
+                Best regards,<br/>
+                <strong>BXI Recruitment Team</strong>
+            </p>
+        </div>
+    ]]></field>
+</record>
+<record id="refuse_reason_job_already_fulfilled"
+        model="hr.applicant.refuse.reason">
+    <field name="name">Job Already Fulfilled</field>
+    <field name="template_id"
+           ref="bxi_hr_recruitment.email_template_job_already_fulfilled"/>
+    <field name="sequence">11</field>
+</record>
+<record id="email_template_duplicate_profile" model="mail.template">
+    <field name="name">Duplicate Profile</field>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+    <field name="subject">Duplicate Profile - BXI</field>
+    <field name="email_from">careers@bxitech.com</field>
+    <field name="email_to">${object.email_from}</field>
+    <field name="auto_delete">False</field>
+    <field name="body_html"><![CDATA[
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+            <p>Dear <b><t t-esc="object.partner_name or 'Candidate'"/></b>,</p>
+
+            <p>
+                Thank you for taking the time to interest with
+                <strong>BXI</strong> and taking the time to explore this opportunity with us.
+            </p>
+            <p>
+We noticed that your profile has already been received in our recruitment system. To avoid duplicate applications, we are unable to process this submission further.            </p>
+
+            <p>
+                We truly appreciate your time and interest in BXI. Wishing you all the best in your future career endeavours.
+            </p>
+            <p>
+                Best regards,<br/>
+                <strong>BXI Recruitment Team</strong>
+            </p>
+        </div>
+    ]]></field>
+</record>
+<record id="refuse_reason_duplicate_profile"
+        model="hr.applicant.refuse.reason">
+    <field name="name">Duplicate Profile</field>
+    <field name="template_id"
+           ref="bxi_hr_recruitment.email_template_duplicate_profile"/>
+    <field name="sequence">11</field>
+</record>
 
     </data>
 </odoo>
