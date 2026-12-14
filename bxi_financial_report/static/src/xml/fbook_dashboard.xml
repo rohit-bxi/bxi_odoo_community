@@ -730,7 +730,7 @@
                  2. MAIN QUARTERLY PERFORMANCE TABLE
                  ═══════════════════════════════════════════════════════════ -->
             <div class="fbook-section-header" style="margin-top: 14px;">
-                <div class="fbook-title">Quarterly Business &amp; Financial Overview</div>
+                <div class="fbook-title">Financial Overview</div>
                 <div class="fbook-scroll-hint"><i class="fa fa-arrows-h"/> Scroll horizontally</div>
             </div>
             <div class="fbook-table-wrapper">
@@ -970,7 +970,7 @@
                     <thead>
                         <!-- Row 1: FY Labels -->
                         <tr>
-                            <th colspan="3" class="main-header" style="text-align: left;"><t t-esc="state.report_data.currency_symbol"/></th>
+                            <th colspan="2" class="main-header" style="text-align: left;"><t t-esc="state.report_data.currency_symbol"/></th>
                             <th colspan="5" t-att-class="state.report_data.y1_prefix == 'CY' ? 'fbook-header-cy' : 'fbook-header-fy'"><t t-esc="state.report_data.year1_label"/></th>
                             <th colspan="5" t-att-class="state.report_data.y2_prefix == 'CY' ? 'fbook-header-cy' : 'fbook-header-fy'"><t t-esc="state.report_data.year2_label"/></th>
                         </tr>
@@ -979,9 +979,9 @@
                             <th class="fbook-sticky-col sortable-th" style="text-align: left;" t-on-click="() => this.setSort('revenue', 'customers')">
                                 Customers <i t-att-class="getSortIcon('revenue', 'customers')"/>
                             </th>
-                            <th class="sortable-th" style="text-align: left;" t-on-click="() => this.setSort('revenue', 'industry')">
+                            <!-- <th class="sortable-th" style="text-align: left;" t-on-click="() => this.setSort('revenue', 'industry')">
                                 Industry <i t-att-class="getSortIcon('revenue', 'industry')"/>
-                            </th>
+                            </th> -->
                             <th class="sortable-th" style="text-align: right; width: 110px;" t-on-click="() => this.setSort('revenue', 'contract_value')">
                                 Contract Value <i t-att-class="getSortIcon('revenue', 'contract_value')"/>
                             </th>
@@ -1023,7 +1023,7 @@
                         <t t-foreach="sortedContractsData" t-as="c" t-key="c.customers">
                             <tr class="metric-row">
                                 <td class="fbook-sticky-col" t-att-style="'text-align: left;' + (c.customers == 'Others' ? ' font-weight: 700; color: #475569; font-style: italic;' : '')"><t t-esc="c.customers"/></td>
-                                <td t-att-style="'text-align: left;' + (c.customers == 'Others' ? ' font-style: italic; color: #64748b;' : '')"><t t-esc="c.industry"/></td>
+                                <!-- <td t-att-style="'text-align: left;' + (c.customers == 'Others' ? ' font-style: italic; color: #64748b;' : '')"><t t-esc="c.industry"/></td> -->
                                 <td><t t-out="formatAmt(c.contract_value)"/></td>
                                 <!-- Year 1 -->
                                 <td><t t-out="formatAmt(c.y1_booking)"/></td>
@@ -1041,7 +1041,7 @@
                         </t>
                         <!-- Totals row -->
                         <tr style="font-weight: bold; background: #e2e8f0; color: #0f172a;">
-                            <td class="fbook-sticky-col" colspan="2" style="text-align: left;">Total</td>
+                            <td class="fbook-sticky-col" colspan="1" style="text-align: left;">Total</td>
                             <td><t t-out="formatAmt(state.report_data.total_contract_value)"/></td>
                             <!-- Year 1 -->
                             <td><t t-out="formatAmt(state.report_data.total_y1_booking)"/></td>
@@ -1068,7 +1068,7 @@
                 <div class="fbook-scroll-hint"><i class="fa fa-arrows-h"/> Scroll horizontally</div>
             </div>
             <div class="fbook-table-wrapper">
-                <table class="fbook-table" style="min-width: 750px;">
+                <table class="fbook-table" style="min-width: 650px; width: 100%; table-layout: fixed;">
                     <thead>
                         <!-- Row 1: FY Labels -->
                         <tr>
