@@ -191,7 +191,7 @@
   <record id="email_template_recruitment_refused" model="mail.template">
     <field name="name">Recruitment Refused</field>
     <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
-    <field name="subject">Update on Your Application - BXI</field>
+    <field name="subject">Update on Your Application – BXI TechnologyI</field>
     <field name="email_from">careers@bxitech.com</field>
     <field name="email_to">${object.email_from}</field>
     <field name="auto_delete">False</field>
@@ -243,10 +243,10 @@
            ref="bxi_hr_recruitment.email_template_recruitment_refused"/>
     <field name="sequence">11</field>
 </record>
-<record id="email_template_do_not_fit_job_requirement" model="mail.template">
-    <field name="name">Do Not Fit Job Requirement</field>
+<record id="email_template_location_relocation_constraints" model="mail.template">
+    <field name="name">Location / Relocation Constraints</field>
     <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
-    <field name="subject">Do Not Fit Job Requirement - BXI</field>
+    <field name="subject">Update on Your Application – BXI Technology</field>
     <field name="email_from">careers@bxitech.com</field>
     <field name="email_to">${object.email_from}</field>
     <field name="auto_delete">False</field>
@@ -259,8 +259,8 @@
                 <strong>BXI</strong> and taking the time to explore this opportunity with us.
             </p>
             <p>
-                After careful consideration, we regret to inform you that your 
-                profile does not align with the current requirements of this position.
+                After careful consideration, we regret that we are unable to proceed further with your application, 
+                as the current location requirements for this position are not aligned with your location preferences or relocation availability.
             </p>
 
             <p>
@@ -274,18 +274,18 @@
         </div>
     ]]></field>
 </record>
-<record id="refuse_reason_do_not_fit_job_requirement"
+<record id="refuse_reason_location_relocation_constraints"
         model="hr.applicant.refuse.reason">
-    <field name="name">Do Not Fit Job Requirement</field>
+    <field name="name">Location / Relocation Constraints</field>
     <field name="template_id"
-           ref="bxi_hr_recruitment.email_template_do_not_fit_job_requirement"/>
+           ref="bxi_hr_recruitment.email_template_location_relocation_constraints"/>
     <field name="sequence">11</field>
 </record>
 
-<record id="email_template_recruitment_decision_compensation_alignment" model="mail.template">
-    <field name="name">Recruitment Decision – Compensation Alignment</field>
+<record id="email_template_recruitment_notice_period_mismatch" model="mail.template">
+    <field name="name">Notice Period / Joining Timeline Mismatch</field>
     <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
-    <field name="subject">Recruitment Decision – Compensation Alignment</field>
+    <field name="subject">Update on Your Application – BXI Technology</field>
     <field name="email_from">careers@bxitech.com</field>
     <field name="email_to">${object.email_from}</field>
     <field name="auto_delete">False</field>
@@ -298,9 +298,7 @@
                 <strong>BXI</strong> and taking the time to explore this opportunity with us.
             </p>
             <p>
-                After careful consideration, we regret that we are unable to proceed further with your application, as your current compensation expectations are not aligned with the budget allocated for this position.
-            </p>
-
+                After careful consideration, we regret that we are unable to proceed further with your application, as your current notice period and expected joining timeline do not align with the hiring requirements for this position.            </p>
             <p>
                 We sincerely appreciate your interest in BXI and wish you continued success in your professional journey.
             </p>
@@ -311,18 +309,18 @@
         </div>
     ]]></field>
 </record>
-<record id="refuse_reason_recruitment_decision_compensation_alignment"
+<record id="refuse_reason_recruitment_notice_period_mismatch"
         model="hr.applicant.refuse.reason">
-    <field name="name">Recruitment Decision – Compensation Alignment</field>
+    <field name="name">Notice Period / Joining Timeline Mismatch</field>
     <field name="template_id"
-           ref="bxi_hr_recruitment.email_template_recruitment_decision_compensation_alignment"/>
+           ref="bxi_hr_recruitment.email_template_recruitment_notice_period_mismatch"/>
     <field name="sequence">11</field>
 </record>
 
 <record id="email_template_job_already_fulfilled" model="mail.template">
     <field name="name">Job Already Fulfilled</field>
     <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
-    <field name="subject">Job Already Fulfilled - BXI</field>
+    <field name="subject">Update on Your Application – BXI Technology</field>
     <field name="email_from">careers@bxitech.com</field>
     <field name="email_to">${object.email_from}</field>
     <field name="auto_delete">False</field>
@@ -358,7 +356,7 @@
 <record id="email_template_duplicate_profile" model="mail.template">
     <field name="name">Duplicate Profile</field>
     <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
-    <field name="subject">Duplicate Profile - BXI</field>
+    <field name="subject">Update on Your Application – BXI Technology</field>
     <field name="email_from">careers@bxitech.com</field>
     <field name="email_to">${object.email_from}</field>
     <field name="auto_delete">False</field>
@@ -393,7 +391,7 @@ We noticed that your profile has already been received in our recruitment system
 <record id="email_template_refused_salary" model="mail.template">
     <field name="name">Refused by Applicant: Salary</field>
     <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
-    <field name="subject">Refused by Applicant: Salary</field>
+    <field name="subject">Update on Your Application – BXI Technology</field>
     <field name="email_from">careers@bxitech.com</field>
     <field name="email_to">${object.email_from}</field>
     <field name="auto_delete">False</field>
@@ -428,7 +426,7 @@ After reviewing your salary expectations, we understand that they do not align w
 <record id="email_template_refused_job_fit" model="mail.template">
     <field name="name">Refused by Applicant: Job Fit</field>
     <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
-    <field name="subject">Refused by Applicant: Job Fit</field>
+    <field name="subject">Update on Your Application – BXI Technology</field>
     <field name="email_from">careers@bxitech.com</field>
     <field name="email_to">${object.email_from}</field>
     <field name="auto_delete">False</field>
