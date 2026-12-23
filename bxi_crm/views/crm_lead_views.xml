@@ -12,6 +12,42 @@
             <xpath expr="//field[@name='user_id']" position="after">
                 <field name="presales_poc_id"
                        options="{'no_create_edit': False}"/>
+                <field name="requirement"
+                    required="is_sql_stage" invisible="not is_sql_stage"/>
+                <field name="budget"
+                    required="is_sql_stage" invisible="not is_sql_stage"/>
+                <field name="authority"
+                    required="is_sql_stage" invisible="not is_sql_stage"/>
+                <field name="time"
+                    required="is_sql_stage" invisible="not is_sql_stage"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="is_opportunity" invisible="1"/>
+                <field name="is_after_qualified" invisible="1"/>
+                <field name="is_sql_stage" invisible="1"/>
+                <field name="is_proposal_stage" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_name']" position="attributes">
+                <attribute name="required">is_opportunity</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email_from']" position="attributes">
+                <attribute name="required">is_opportunity</attribute>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="required">is_opportunity</attribute>
+            </xpath>
+            <xpath expr="//field[@name='function']" position="attributes">
+                <attribute name="required">is_after_qualified</attribute>
+            </xpath>
+            <xpath expr="//field[@name='street']" position="attributes">
+                <attribute name="required">is_after_qualified</attribute>
+            </xpath>
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="required">is_after_qualified</attribute>
+            </xpath>         
+            <!-- Expected Revenue -->
+            <xpath expr="//field[@name='expected_revenue']" position="attributes">
+                <attribute name="required">is_proposal_stage</attribute>
             </xpath>
 
             <!-- Smart Button -->

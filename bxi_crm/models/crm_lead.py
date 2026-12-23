@@ -1,3 +1,4 @@
+from odoo.exceptions import ValidationError
 from odoo import api, fields, models
 from odoo.tools import SQL
 
@@ -24,6 +25,45 @@ class CrmLead(models.Model):
         "lead_id",
         string="Contracts",
     )
+    requirement = fields.Text(string="Requirement")
+    budget = fields.Float(string="Budget")
+    authority = fields.Char(string="Authority")
+    time = fields.Char(string="Time")
+    is_opportunity = fields.Boolean(compute="_compute_crm_required_flags")
+    is_after_qualified = fields.Boolean(compute="_compute_crm_required_flags")
+    is_sql_stage = fields.Boolean(compute="_compute_crm_required_flags")
+    is_proposal_stage = fields.Boolean(compute="_compute_crm_required_flags")
+    @api.depends('type', 'stage_id')
+    def _compute_crm_required_flags(self):
+        for lead in self:
+            stage = (lead.stage_id.name or '').strip()
+            lead.is_opportunity = lead.type == 'opportunity'
+            lead.is_after_qualified = (
+                lead.type == 'opportunity'
+                and stage not in (
+                    'Unqualified Leads',
+                    'Qualified Leads',
+                    'Lost',
+                )
+            )
+            sql_stages = (
+                'SQL(Sales Qualified Lead)',
+                'Proposal Creation',
+                'Proposal Submission',
+                'Commercial Negotiation',
+            )
+            proposal_stages = (
+                'Proposal Submission',
+                'Commercial Negotiation',
+            )
+            lead.is_sql_stage = (
+                lead.type == 'opportunity'
+                and stage in sql_stages
+            )
+            lead.is_proposal_stage = (
+                lead.type == 'opportunity'
+                and stage in proposal_stages
+            )
 
     contract_count = fields.Integer(
         compute="_compute_contract_count",
