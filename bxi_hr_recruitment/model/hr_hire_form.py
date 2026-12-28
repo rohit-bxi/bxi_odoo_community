@@ -1,5 +1,6 @@
 import base64
 import hashlib
+from unittest import result
 from odoo import fields, models, _
 from odoo import api
 from odoo.exceptions import UserError
@@ -193,6 +194,146 @@ class HrHire(models.Model):
         readonly=True,
         copy=False,
     )
+    is_rehire = fields.Boolean(
+        string="Is Rehire",
+        default=False,
+    )
+    previous_employee_id = fields.Many2one(
+        'hr.employee',
+        string="Previous Employee",
+        domain="[('active', '=', False)]",
+        context={'active_test': False},
+    )
+    previous_employee_name = fields.Char(
+        related='previous_employee_id.name',
+        string="Employee Name",
+        readonly=True,
+    )
+    previous_employee_email = fields.Char(
+        related='previous_employee_id.work_email',
+        string="Work Email",
+        readonly=True,
+    )
+    previous_employee_mobile = fields.Char(
+        related='previous_employee_id.mobile_phone',
+        string="Mobile",
+        readonly=True,
+    )
+    previous_employee_department_id = fields.Many2one(
+        related='previous_employee_id.department_id',
+        string="Previous Department",
+        readonly=True,
+    )
+    previous_employee_job_title = fields.Char(
+        related='previous_employee_id.job_title',
+        string="Previous Job Title",
+        readonly=True,
+    )
+    previous_employee_company_id = fields.Many2one(
+        related='previous_employee_id.company_id',
+        string="Previous Company",
+        readonly=True,
+    )
+    previous_employee_location_id = fields.Many2one(
+        related='previous_employee_id.work_location_id',
+        string="Previous Work Location",
+        readonly=True,
+    )
+    # ---------------------------------------------------------
+    # BLACKLIST CANDIDATE
+    # ---------------------------------------------------------
+    is_blacklisted = fields.Boolean(
+        string="Blacklisted",
+        default=False,
+        copy=False,
+        tracking=True,
+    )
+    blacklist_reason = fields.Text(
+        string="Blacklist Reason",
+        tracking=True,
+    )
+    blacklist_date = fields.Datetime(
+        string="Blacklisted On",
+        readonly=True,
+        copy=False,
+    )
+    blacklisted_by_id = fields.Many2one(
+        'res.users',
+        string="Blacklisted By",
+        readonly=True,
+        copy=False,
+    )
+    # ---------------------------------------------------------
+    # OFFER REVOKE
+    # ---------------------------------------------------------
+    offer_status = fields.Selection([
+        ('not_generated', 'Not Generated'),
+        ('generated', 'Generated'),
+        ('revoked', 'Revoked'),
+    ], string="Offer Status",
+        default='not_generated',
+        tracking=True,
+        copy=False,
+    )
+    offer_revoke_reason = fields.Text(
+        string="Offer Revoke Reason",
+        tracking=True,
+    )
+    offer_revoked_date = fields.Datetime(
+        string="Offer Revoked On",
+        readonly=True,
+        copy=False,
+    )
+    offer_revoked_by_id = fields.Many2one(
+        'res.users',
+        string="Offer Revoked By",
+        readonly=True,
+        copy=False,
+    )
+    def action_blacklist_candidate(self):
+        for applicant in self:
+            if applicant.is_blacklisted:
+                raise UserError(_("This candidate is already blacklisted."))
+
+            if not applicant.blacklist_reason:
+                raise UserError(
+                    _("Please enter the reason for blacklisting the candidate.")
+                )
+
+            applicant.write({
+                'is_blacklisted': True,
+                'blacklist_date': fields.Datetime.now(),
+                'blacklisted_by_id': self.env.user.id,
+            })
+
+            applicant.message_post(
+                body=_(
+                    "Candidate blacklisted. Reason: %s"
+                ) % applicant.blacklist_reason
+            )
+        return True
+
+    def action_revoke_offer(self):
+        for applicant in self:
+            if applicant.offer_status != 'generated':
+                raise UserError(
+                    _("Only generated offers can be revoked.")
+                )
+            if not applicant.offer_revoke_reason:
+                raise UserError(
+                    _("Please enter the reason for revoking the offer.")
+                )
+            applicant.write({
+                'offer_status': 'revoked',
+                'offer_revoked_date': fields.Datetime.now(),
+                'offer_revoked_by_id': self.env.user.id,
+            })
+            applicant.message_post(
+                body=_(
+                    "Offer revoked. Reason: %s"
+                ) % applicant.offer_revoke_reason
+            )
+        return True
 
     def _generate_offer_letter_id(self):
         self.ensure_one()
@@ -326,6 +467,7 @@ class HrHire(models.Model):
         })
 
         self.offer_letter_attachment_id = attachment.id
+        self.offer_status = 'generated'
 
         return {
             'type': 'ir.actions.act_url',
@@ -356,6 +498,7 @@ class HrHire(models.Model):
         })
 
         self.offer_letter_attachment_id = attachment.id
+        self.offer_status = 'generated'
 
         return {
             'type': 'ir.actions.act_url',
@@ -367,6 +510,11 @@ class HrHire(models.Model):
         if 'stage_id' in vals:
             new_stage = self.env['hr.recruitment.stage'].browse(vals.get('stage_id'))
             for rec in self:
+                if rec.is_blacklisted:
+                    raise UserError(_(
+                        "This candidate is blacklisted. "
+                        "You cannot move this candidate to another recruitment stage."
+                    ))
                 if new_stage.name == 'Second Interview':
                     if not rec.first_interview_remark:
                         raise UserError("⚠ Please fill First Interview Feedback before moving to Second Interview.")
@@ -540,7 +688,16 @@ class HrHire(models.Model):
             )
 
     def create_employee_from_applicant(self):
-        result = super().create_employee_from_applicant()
+        rehire_applicants = self.filtered(
+            lambda applicant: applicant.is_rehire
+            and applicant.previous_employee_id
+        )
+
+        normal_applicants = self - rehire_applicants
+
+        result = False
+        if normal_applicants:
+            result = normal_applicants.create_employee_from_applicant()
 
         Employee = self.env["hr.employee"]
         ExperienceEmployee = self.env["hr.experience.employee"]
@@ -550,22 +707,46 @@ class HrHire(models.Model):
             # ---------------------------------------------------------
             # FIND THE EMPLOYEE CREATED BY ODOO
             # ---------------------------------------------------------
-            employee = Employee.browse()
+            employee = self.env['hr.employee'].browse()
 
-            if isinstance(result, dict) and result.get("res_id"):
-                candidate = Employee.browse(result["res_id"]).exists()
-                if candidate:
-                    employee = candidate
-
-            if not employee:
-                employee = Employee.search(
-                    [
-                        ("name", "=", applicant.partner_name or applicant.name),
-                        ("work_email", "=", applicant.email_from),
-                    ],
-                    order="id desc",
-                    limit=1,
+            if applicant in rehire_applicants:
+                employee = applicant.previous_employee_id.with_context(
+                    active_test=False
                 )
+
+                if not employee.exists():
+                    raise UserError(_("Selected previous employee does not exist."))
+
+                # Reactivate the existing employee
+                employee.write({
+                    'active': True,
+                    'work_email': applicant.email_from or employee.work_email,
+                    'mobile_phone': applicant.partner_phone or employee.mobile_phone,
+                    'department_id': (
+                        applicant.department_id.id
+                        or employee.department_id.id
+                    ),
+                    'company_id': (
+                        applicant.company_id.id
+                        or employee.company_id.id
+                    ),
+                })
+
+            else:
+                if isinstance(result, dict) and result.get("res_id"):
+                    employee = self.env["hr.employee"].browse(
+                        result["res_id"]
+                    ).exists()
+
+                if not employee:
+                    employee = self.env["hr.employee"].search(
+                        [
+                            ("name", "=", applicant.partner_name or applicant.name),
+                            ("work_email", "=", applicant.email_from),
+                        ],
+                        order="id desc",
+                        limit=1,
+                    )
 
             if not employee:
                 continue
@@ -658,6 +839,16 @@ class HrHire(models.Model):
                         ]
 
                 ExperienceEmployee.create(experience_vals)
+
+        if len(self) == 1 and self.is_rehire:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Employee',
+                'res_model': 'hr.employee',
+                'view_mode': 'form',
+                'res_id': self.previous_employee_id.id,
+                'target': 'current',
+            }
 
         return result
             
