@@ -30,6 +30,19 @@
         <field name="model">hr.applicant</field>
         <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_blacklist_candidate"
+                    type="object"
+                    string="Blacklist Candidate"
+                    class="btn-danger"
+                    invisible="is_blacklisted"/>
+                <button name="action_revoke_offer"
+                        type="object"
+                        string="Revoke Offer"
+                        class="btn-danger"
+                        invisible="offer_status != 'generated'"/>
+            </xpath>
+        
             <xpath expr="//field[@name='user_id']" position="replace">
                 <field name='hr_user_id'/>
             </xpath>
@@ -60,6 +73,41 @@
                 <!-- ===================== -->
                 <!-- INTERVIEW FEEDBACK -->
                 <!-- ===================== -->
+                 <page string="Rehire Information">
+                    <group string="Rehire Information">
+                    <field name="is_rehire" string="Rehire"/>
+                    <field name="previous_employee_id"
+                        invisible="not is_rehire"
+                        domain="[('active', '=', False)]"
+                        context="{'active_test': False}" placeholder="Rehire Employee Name" string="Rehire Employee Name"/>
+                    <group string="Previous Employment Details"
+                        invisible="not is_rehire or not previous_employee_id">
+                        <field name="previous_employee_name"/>
+                        <field name="previous_employee_email"/>
+                        <field name="previous_employee_mobile"/>
+                        <field name="previous_employee_department_id"/>
+                        <field name="previous_employee_job_title"/>
+                        <field name="previous_employee_company_id"/>
+                        <field name="previous_employee_location_id"/>
+                    </group>
+                </group>
+                 </page>
+                 <page string="Blacklist and Offer Information">
+                    <group string="Blacklist Information">
+                        <field name="is_blacklisted" readonly="1"/>
+                        <field name="blacklist_reason"
+                            readonly="is_blacklisted"/>
+                        <field name="blacklist_date" readonly="1"/>
+                        <field name="blacklisted_by_id" readonly="1"/>
+                    </group>
+                    <group string="Offer Information">
+                        <field name="offer_status" readonly="1"/>
+                        <field name="offer_revoke_reason"
+                            readonly="offer_status == 'revoked'"/>
+                        <field name="offer_revoked_date" readonly="1"/>
+                        <field name="offer_revoked_by_id" readonly="1"/>
+                    </group>
+                </page>
                 <page string="Interview Feedback" invisible="stage_level &lt; 1">
                     <field name="stage_level" invisible="1"/>
 
