@@ -1037,7 +1037,14 @@ class BxiTimesheetDashboard(models.AbstractModel):
         if description is not None:
             domain.append(('name', '=', description))
 
-        existing_line = self.env['account.analytic.line'].search(domain, limit=1)
+        # existing_line = self.env['account.analytic.line'].search(domain, limit=1)
+        AnalyticLine = self.env['account.analytic.line']
+        existing_line = AnalyticLine.search(
+            domain + [('state', '=', 'refused')],
+            limit=1
+        )
+        if not existing_line:
+            existing_line = AnalyticLine.search(domain, limit=1)
 
         # Fallback to resolve proj_id if not explicitly provided
         if not proj_id and existing_line and existing_line.project_id:
@@ -1140,6 +1147,9 @@ class BxiTimesheetDashboard(models.AbstractModel):
                     ) % (target_date.strftime('%Y-%m-%d'), sum(other_day_lines.mapped('unit_amount')), amount, total_day_hours))
 
                 write_vals = {'unit_amount': amount}
+                # If manager refused the timesheet, allow employee to correct and resubmit it
+                if existing_line.state == 'refused':
+                    write_vals['state'] = 'draft'
                 if description is not None:
                     write_vals['name'] = description
                 if is_other_activity:
