@@ -252,7 +252,7 @@
                                                            t-att-value="day.hours" 
                                                            class="cell-time-input fw-semibold" 
                                                            t-att-placeholder="day.is_outside_allocation ? '-' : '0:00'"
-                                                           t-att-disabled="day.state === 'submitted' or day.state === 'approved' or day.state === 'refused' or day.is_outside_allocation"
+                                                           t-att-disabled="day.state === 'submitted' or day.state === 'approved' or day.is_outside_allocation"
                                                            t-att-title="day.is_outside_allocation ? 'Date is outside allocated duration for this project' : ''"
                                                            t-on-blur="(ev) => this.onCellBlur(ev, line, day.date_str)"/>
                                                 </t>
