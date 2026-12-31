@@ -708,7 +708,7 @@
                 <p>
                     <strong>4. RETIRALS BENEFIT</strong>
                 </p>
-                <p>
+                <!-- <p>
                     You and your dependents will be covered under Social Security as per the law
                     and Insurance
                     Benefits policy offered by the company.
@@ -716,7 +716,7 @@
                     compensation structure
                     is applicable towards various insurances
                     (Medical Insurance, Term Life Insurance, Personal Accident Insurance).
-                </p>
+                </p> -->
                 <!-- <ul style="margin-left:25px; padding-left:20px; line-height:1.8;">
                     <strong>Medical Insurance:</strong> 
                     <li>Enrollment in the Company&amp; Group Health
@@ -747,7 +747,7 @@
             <div class="page"
                 style="page-break-after: always;always;padding:15px 20px;font-family:Arial, sans-serif;font-size:13px;line-height:1.8;">
                 <ul style="margin-left:25px; padding-left:20px; line-height:1.8;">
-                    <li>Employees opting for additional coverage beyond
+                    <!-- <li>Employees opting for additional coverage beyond
                         statutory or company-provided limits shall bear the full cost
                             of such premiums.
                         </li>
@@ -767,7 +767,7 @@
                         such cases, the full cost of the
                         annual premium shall be borne by the employee.
                         </li>
-                    </p>
+                    </p> -->
                 </ul>
                 <p>
                     Employer&amp;contribution to Provident Fund: As per statutory requirements, an
