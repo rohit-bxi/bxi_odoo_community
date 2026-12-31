@@ -204,6 +204,7 @@ class HrHire(models.Model):
         domain="[('active', '=', False)]",
         context={'active_test': False},
     )
+    previous_rm = fields.Char(related="previous_employee_id.parent_id.name", string="Previous Reporting Manager", readonly=True)
     previous_employee_name = fields.Char(
         related='previous_employee_id.name',
         string="Employee Name",
@@ -657,7 +658,7 @@ class HrHire(models.Model):
                 pass
             
 
-    @api.depends('basic_salary','pf','insurance','nps','performance_bonus','org_bonus')
+    @api.depends('basic_salary','pf','performance_bonus','org_bonus')
     def _compute_salary(self):
         for rec in self:
 
@@ -671,9 +672,10 @@ class HrHire(models.Model):
             rec.annual_fixed = rec.monthly_total * 12
 
             rec.retiral_total = (
-                rec.pf +
-                rec.insurance +
-                rec.nps
+                rec.pf 
+                # +
+                # rec.insurance +
+                # rec.nps
             )
 
             rec.variable_total = (
@@ -730,6 +732,7 @@ class HrHire(models.Model):
                         applicant.company_id.id
                         or employee.company_id.id
                     ),
+                    'is_rehire': applicant.is_rehire,
                 })
 
             else:
