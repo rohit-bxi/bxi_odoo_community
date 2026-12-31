@@ -243,12 +243,6 @@ class HrHire(models.Model):
     # ---------------------------------------------------------
     # BLACKLIST CANDIDATE
     # ---------------------------------------------------------
-    is_blacklisted = fields.Boolean(
-        string="Blacklisted",
-        default=False,
-        copy=False,
-        tracking=True,
-    )
     blacklist_reason = fields.Text(
         string="Blacklist Reason",
         tracking=True,
@@ -291,28 +285,6 @@ class HrHire(models.Model):
         readonly=True,
         copy=False,
     )
-    def action_blacklist_candidate(self):
-        for applicant in self:
-            if applicant.is_blacklisted:
-                raise UserError(_("This candidate is already blacklisted."))
-
-            if not applicant.blacklist_reason:
-                raise UserError(
-                    _("Please enter the reason for blacklisting the candidate.")
-                )
-
-            applicant.write({
-                'is_blacklisted': True,
-                'blacklist_date': fields.Datetime.now(),
-                'blacklisted_by_id': self.env.user.id,
-            })
-
-            applicant.message_post(
-                body=_(
-                    "Candidate blacklisted. Reason: %s"
-                ) % applicant.blacklist_reason
-            )
-        return True
 
     def action_revoke_offer(self):
         for applicant in self:
@@ -368,8 +340,10 @@ class HrHire(models.Model):
                     rec.stage_level = 2
                 elif rec.stage_id.name == 'Final Interview':
                     rec.stage_level = 3
-                elif rec.stage_id.id >= int(3):
+                elif rec.stage_id.name == 'Blacklisted':
                     rec.stage_level = 4
+                elif rec.stage_id.id >= int(5):
+                    rec.stage_level = 5
                 else:
                     rec.stage_level = 0
             else:
@@ -511,11 +485,10 @@ class HrHire(models.Model):
         if 'stage_id' in vals:
             new_stage = self.env['hr.recruitment.stage'].browse(vals.get('stage_id'))
             for rec in self:
-                if rec.is_blacklisted:
-                    raise UserError(_(
-                        "This candidate is blacklisted. "
-                        "You cannot move this candidate to another recruitment stage."
-                    ))
+                if rec.stage_id.name == 'Blacklisted':
+                    raise UserError(
+                        _("A blacklisted candidate cannot proceed further.")
+                    )
                 if new_stage.name == 'Second Interview':
                     if not rec.first_interview_remark:
                         raise UserError("⚠ Please fill First Interview Feedback before moving to Second Interview.")
