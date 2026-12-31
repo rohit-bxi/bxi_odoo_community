@@ -121,6 +121,10 @@ class HrEmployee(models.Model):
         ],
         string="Departure Description",
     )
+    is_rehire = fields.Boolean(
+        string="Is Rehire",
+        default=False,
+    )
     experience_letter_attachment_id = fields.Many2one(
         "ir.attachment",
         string="Generated Experience Letter",
