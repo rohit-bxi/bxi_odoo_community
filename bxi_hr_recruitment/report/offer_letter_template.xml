@@ -376,7 +376,7 @@
                         </td>
                     </tr>
 
-                    <tr>
+                    <!-- <tr>
                         <td colspan="3" style="padding: 6px;">
                             Medical Insurance Premium / ESIC
                         </td>
@@ -387,9 +387,9 @@
             ">
                             <t t-esc="o.insurance" />
                         </td>
-                    </tr>
+                    </tr> -->
 
-                    <tr>
+                    <!-- <tr>
                         <td colspan="3" style="padding: 6px;">
                             NPS
                         </td>
@@ -400,7 +400,7 @@
             ">
                             <t t-esc="o.nps" />
                         </td>
-                    </tr>
+                    </tr> -->
 
                     <tr>
                         <td colspan="3"
@@ -497,7 +497,7 @@
 
                     <!-- ================= SOCIAL SECURITY ================= -->
 
-                    <tr>
+                    <!-- <tr>
                         <td colspan="3"
                             style="
                     padding: 6px;
@@ -515,9 +515,9 @@
             ">
                             Max Sub Limit (per annum) INR
                         </td>
-                    </tr>
+                    </tr> -->
 
-                    <tr>
+                    <!-- <tr>
                         <td colspan="3" style="padding: 6px;">
                             Hospitalization cost reimbursement limit
                         </td>
@@ -554,7 +554,7 @@
             ">
                             2000000
                         </td>
-                    </tr>
+                    </tr> -->
 
                 </table>
 
@@ -586,7 +586,7 @@
                 </p>
 
                 <p> 1. Basic Salary <br /> 2. Flexible Allowance <br /> 3. Variable Pay <br /> 4.
-                    Retirals &amp; Insurance Benefit </p>
+                    Retirals Benefit </p>
 
                 <p>
                     The details for each component falling under these heads are explained as
@@ -635,15 +635,15 @@
                     up to the maximum entitlement applicable as per your band eligibility. The
                     procedure for claim will be as per the existing LTA rules. By default, LTA would
                     be treated as reimbursement. </p>
-                <p style="margin-left:25px; padding-left:20px; line-height:1.8;">
+                <!-- <p style="margin-left:25px; padding-left:20px; line-height:1.8;">
                     <strong>d. NPS Employer Contribution:</strong> A voluntary contribution pension
                     system administered and regulated by the Pension Fund Regulatory and Development
                     Authority (PFRDA). Declaration in NPS Employer Contribution is allowed from 0%
                     to 10% of Annual Basic Salary. You will need to follow PRAN generation process
                     in NPS portal, post which declaration can be made in Flexible compensation
-                    portal. </p>
+                    portal. </p> -->
                 <p style="margin-left:25px; padding-left:20px; line-height:1.8;">
-                    <strong>e. Fuel and Car Maintenance charges reimbursements:</strong> You are
+                    <strong>d. Fuel and Car Maintenance charges reimbursements:</strong> You are
                     entitled to reimbursement of fuel expenses and maintenance charges (w.r.t.
                     repairs, spare parts, annual vehicle insurance etc.,) on your car up to per the
                     maximum entitlements as per your band eligibility. For claiming this, you will
@@ -706,7 +706,7 @@
                     cycle.
                 </p>
                 <p>
-                    <strong>4. RETIRALS &amp; INSURANCE BENEFIT</strong>
+                    <strong>4. RETIRALS BENEFIT</strong>
                 </p>
                 <p>
                     You and your dependents will be covered under Social Security as per the law
@@ -717,7 +717,7 @@
                     is applicable towards various insurances
                     (Medical Insurance, Term Life Insurance, Personal Accident Insurance).
                 </p>
-                <ul style="margin-left:25px; padding-left:20px; line-height:1.8;">
+                <!-- <ul style="margin-left:25px; padding-left:20px; line-height:1.8;">
                     <strong>Medical Insurance:</strong> 
                     <li>Enrollment in the Company&amp; Group Health
                         Medical Insurance policy is compulsory for all employees not covered under
@@ -738,7 +738,8 @@
                             legal action.
                         </li>
                     </li>
-                </ul>
+                </ul> -->
+
             </div>
 
 

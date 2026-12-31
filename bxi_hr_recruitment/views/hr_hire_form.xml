@@ -88,6 +88,7 @@
                         <field name="previous_employee_department_id"/>
                         <field name="previous_employee_job_title"/>
                         <field name="previous_employee_company_id"/>
+                        <field name="previous_rm"/>
                         <field name="previous_employee_location_id"/>
                     </group>
                 </group>
@@ -175,8 +176,8 @@
 
                     <group string="Retirals and Benefits" col="2">
                         <field name="pf"/>
-                        <field name="insurance"/>
-                        <field name="nps"/>
+                        <!-- <field name="insurance"/> -->
+                        <!-- <field name="nps"/> -->
                         <field name="retiral_total" readonly="1"/>
                     </group>
 
